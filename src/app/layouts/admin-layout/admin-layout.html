@@ -1,0 +1,16 @@
+<app-header (toggleSidenav)="toggleSidebar()"></app-header>
+
+<mat-sidenav-container class="layout-container" style="background-color: black">
+  <mat-sidenav
+    mode="side"
+    [opened]="true"
+    class="app-sidenav"
+    [style.width.px]="collapsed ? 72 : 260"
+  >
+    <app-sidebar [collapsed]="collapsed"></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="layout-content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

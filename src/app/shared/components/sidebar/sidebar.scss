@@ -1,0 +1,40 @@
+.nav {
+  padding: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  margin: 4px 0;
+  min-height: 44px;
+  transition: background-color 120ms ease;
+}
+
+.nav-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.nav-item.active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.nav-icon {
+  opacity: 0.9;
+}
+
+.nav-label {
+  font-weight: 500;
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.add-btn {
+  opacity: 0.6;
+}
+
+.nav-item:hover .add-btn {
+  opacity: 1;
+}

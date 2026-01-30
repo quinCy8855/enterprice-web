@@ -1,0 +1,31 @@
+<mat-nav-list class="nav">
+  <ng-container *ngFor="let m of menu; trackBy: trackByPath">
+    <a
+      mat-list-item
+      class="nav-item"
+      [class.active]="isActive(m.path)"
+      [routerLink]="m.path"
+      [matTooltip]="collapsed ? m.label : ''"
+      [matTooltipDisabled]="!collapsed"
+      matTooltipPosition="right"
+    >
+      <mat-icon class="nav-icon" matListItemIcon>{{ m.icon }}</mat-icon>
+
+      <span class="nav-label" matListItemTitle *ngIf="!collapsed">
+        {{ m.label }}
+      </span>
+
+      <span class="nav-spacer" *ngIf="!collapsed"></span>
+
+      <!-- ปุ่ม + (enterprise-ready) -->
+      <button
+        mat-icon-button
+        class="add-btn"
+        *ngIf="m.label === 'Home' && !collapsed"
+        (click)="onAdd(m); $event.stopPropagation(); $event.preventDefault()"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+    </a>
+  </ng-container>
+</mat-nav-list>
